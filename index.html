@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museo Surrealista</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body id="cuerpoPagina">
+
+<!-- navbar -->
+<nav id="barraNavegacion" class="navbar navbar-expand-lg">
+    <div class="container-fluid"> <!-- Contenedor fluido de Bootstrap para ajustar el navbar -->
+        <a id="marcaNavbar" class="navbar-brand" href="#">Museo Surrealista de Paula</a>
+        <!-- Botón para cambiar tema día y noche -->
+        <button id="botonCambiarTema" class="btn">Nocturno</button>
+    </div>
+</nav>
+
+<!--Galería con bootstrap de objetos -->
+<section id="galeriaObjetos" class="container text-center my-5">
+    <h2 class="mb-4">Colección De Objetos Imposibles</h2> <!-- Título de la sección -->
+
+    <div id="contenedorObjetos" class="row justify-content-center g-4"> <!-- Contenedor de tarjetas que utiliza row de Bootstrap para diseño responsivo -->
+
+        <!-- Objeto 1 es el reloj-->
+        <div class="col-12 col-md-6 col-lg-3"> <!-- Columnas responsivas -->
+            <div id="tarjetaObjeto1" class="card h-100" data-clave="relojClima">
+                <img src="assets/reloj.png" class="card-img-top" alt="RelojQueMarcaElClima"> <!-- Imagen arriba de la tarjeta, se ajusta al ancho de la card con el card-img-top-->
+                <div class="card-body"> <!-- Cuerpo de la carta/tarjeta -->
+                    <h5 class="card-title">Reloj que marca el clima</h5>  <!-- El túitulo de la tarjeta -->
+                    <button id="botonRevelar1" class="btn btn-sm">Ver información</button> <!-- botón de info -->
+                    <p id="informacionSecreta1" class="mt-2"> <!-- mt-2 es el margen superior pequeño para separar del botón -->
+                        Descubierto en 1923 por Paula D. Este reloj muestra el clima de horas pasadas y futuras. Su origen es desconocido y su uso prolongado provoca desorientación temporal.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objeto 2 es la botella-->
+        <div class="col-12 col-md-6 col-lg-3"> <!-- Columnas responsivas -->
+            <div id="tarjetaObjeto2" class="card h-100" data-clave="botellaViento">
+                <img src="assets/botella.png" class="card-img-top" alt="BotellaDeVientoGuardado">
+                <div class="card-body">
+                    <h5 class="card-title">Botella de viento guardado</h5>
+                    <button id="botonRevelar2" class="btn btn-sm">Ver información</button>
+                    <p id="informacionSecreta2" class="mt-2">
+                        Encontrada hace 100 años y elaborada por Hannah D. Esta botella contiene un huracán en miniatura atrapado en su interior. Agitarla es altamente peligroso y puede causar fenómenos extremos.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objeto 3 es la lámpara-->
+        <div class="col-12 col-md-6 col-lg-3"> <!-- Columnas responsivas -->
+            <div id="tarjetaObjeto3" class="card h-100" data-clave="lamparaSombras">
+                <img src="assets/lampara.png" class="card-img-top" alt="LamparaDeSombrasLiquidas">
+                <div class="card-body">
+                    <h5 class="card-title">Lámpara de sombras líquidas</h5>
+                    <button id="botonRevelar3" class="btn btn-sm">Ver información</button>
+                    <p id="informacionSecreta3" class="mt-2">
+                        Pertenece al año 2050. Su brillo produce sombras que se mueven solas y a veces parecen deshacerse solas. Crada por Emma k.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Objeto 4 es la guitarra-->
+        <div class="col-12 col-md-6 col-lg-3"> <!-- Columnas responsivas según el dispositivo-->
+            <div id="tarjetaObjeto4" class="card h-100" data-clave="guitarraMagica">
+                <img src="assets/guitarra.png" class="card-img-top" alt="GuitarraQueTocaSola">
+                <div class="card-body">
+                    <h5 class="card-title">Guitarra que toca sola</h5>
+                        <button id="botonRevelar4" class="btn btn-sm">Ver información</button>
+                    <p id="informacionSecreta4" class="mt-2">
+                        Cuando nadie la toca, interpreta melodías exitosas del futuro. Advertencia: Si la tocas, pierde la magia. La inventó Rose L en 2077.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- puzzle de patrón -->
+<section id="puzzleInteractivo" class="container text-center my-5">
+    <h3>Puzzle De Activación</h3>
+    <p>Haz clic en los objetos en el orden correcto para desbloquear el archivo secreto.</p>
+    <!-- Contador de intentos -->
+    <p id="estadoIntentos">Intentos: 0</p>
+        <button id="botonReiniciarSecuencia" class="btn">Reiniciar Secuencia e intentos</button>
+        <button id="botonPista" class="btn">Pista</button>
+        <div id="pistaTexto">
+            ⋆✴︎˚Pista: El primero que suena sin manos ni cuerdas… ⋆✴︎
+            ⋆ · ✦︎Nota: ¡Recuerda que es un patrón de 4 clic!⋆ · ✦︎
+        </div>
+</section>
+
+<!-- Sección secretaa después de puzzle -->
+<section id="archivoSecreto" class="container my-5">
+    <div class="text-center">
+        <h2>Archivo Secreto</h2>
+        <p>¡Felicidades! Has desbloqueado esta sección oculta.</p>
+        <img id="imagenSecreta" src="assets/brujita.png" alt="Imagen mágica secreta">
+
+    <p>Has descubierto el misterio oculto y a la mejor brujita del pueblo… No se lo cuentes a nadie...</p>
+    </div>
+</section>
+
+<!-- Sonido -->
+<audio id="sonidoPing" src="assets/shimmering.mp3" preload="auto"></audio>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script personalizado -->
+<script defer src="assets/js/script.js"></script>
+
+</body>
+</html>
+
+
+<!-- 
+    Nota para mí de Bootstrap para tarea: 
+    "container" y "text-center" centran y dan márgenes, "row" y "col-12 col-md-6 col-lg-3" hacen las tarjetas responsivas, 
+    "card", "card-img-top", "card-body" organizan imagen y contenido, "card-title" para títulos, 
+    "btn" y "btn-sm" para botones, "mt-2" agrega margen arriba, "justify-content-center" y "g-4" centran y separan tarjetas.
+-->

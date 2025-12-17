@@ -1,0 +1,347 @@
+
+/* Estilos generales     */
+
+/* Estilo base del body: tipografía, márgenes, transición para cambios de tema etc*/
+body#cuerpoPagina {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.6s, color 0.6s;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efecto de partículas fijas sobre todo el body */
+body#cuerpoPagina::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: url("https://i.imgur.com/9Q9Zy8h.png");
+    opacity: 0.15;
+    z-index: 2;
+}
+
+/* Tema Día */
+body#cuerpoPagina.temaDia {
+    background: linear-gradient(135deg, #b0e6ff, #ffc2e3 30%, #b6ffe0);
+    color: #222;
+}
+
+/* Tema noche */
+body#cuerpoPagina.temaNocturno {
+    background: linear-gradient(135deg, #1a1a40, #3a2a6f 40%, #09091f);
+    color: #ffebe8;
+}
+
+/* estrellas en modo nocturno */
+body#cuerpoPagina.temaNocturno::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(1px 1px at 5% 10%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 12% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 18% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 22% 25%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 28% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 55%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 15%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 75%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 50% 35%, #fff, transparent),
+        radial-gradient(2px 2px at 55% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 60% 20%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 65% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 45%, #fff, transparent),
+        radial-gradient(2px 2px at 75% 10%, #fff, transparent),   /* Todos estos son estrellas del modo noche*/
+        radial-gradient(1px 1px at 80% 65%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 85% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 95% 50%, #fff, transparent);
+    opacity: 0.85;
+    z-index: 1;
+    animation: titilarEstrellas 5s ease-in-out infinite alternate;
+}
+
+/* animación estrellas */
+@keyframes titilarEstrellas {
+    from { opacity: 0.45; }
+    to   { opacity: 1; }
+}
+
+
+
+/* Navbar                     */
+
+/* Estilos del navbar */
+nav#barraNavegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: linear-gradient(90deg, #5454ff, #b084ff);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 3;
+}
+
+/* Marca del navbar */
+nav#barraNavegacion a#marcaNavbar {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* botón cambiar tema día o noche */
+nav#barraNavegacion button#botonCambiarTema {
+    padding: 0.6rem 1.4rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+    box-shadow: 0 0 12px rgba(255,200,120,0.7);
+    transition: 0.3s;
+}
+
+/* Botón en modo noche */
+nav#barraNavegacion button#botonCambiarTema.modoNoche {
+    background: linear-gradient(45deg, #7aa2ff, #c29bff);
+    box-shadow: 0 0 15px rgba(170,140,255,0.9);
+}
+
+/* Efecto hover del botón */
+nav#barraNavegacion button#botonCambiarTema:hover {
+    transform: scale(1.12);
+}
+
+
+/* Estilo de la galería         */
+
+#galeriaObjetos {
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+/* Contenedor flexible de tarjetas */
+#contenedorObjetos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.3rem;
+    align-items: flex-start; /* para que se abra solo por */
+}
+
+
+/* tarjetas */
+
+/* Estilo base de todas las tarjetas */
+div[id^="tarjetaObjeto"] {
+    width: 250px;
+    min-height: 420px; 
+    padding: 1rem;
+    border-radius: 20px;
+    transition: 0.4s;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: visible; /* Para efecto*/
+    z-index: 2;
+}
+
+
+/* aura animada en tajetas */
+div[id^="tarjetaObjeto"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(
+        130deg,
+        #ff80bf,
+        #80d0ff,
+        #b47dff,
+        #ffe26e,
+        #9aff9a,
+        #ff80bf
+    );
+    background-size: 500% 500%;
+    animation: brilloMagico 7s ease infinite;
+    z-index: -1;
+
+    opacity: 0;              /* oculto al inicio */
+    transform: scale(0.95);  /* un poco más pequeño */
+    transition: 0.4s ease;
+}
+
+/* Aparece aura al pasar el mouse */
+div[id^="tarjetaObjeto"]:hover::before {
+    opacity: 1;        /* aparece el aura */
+    transform: scale(1);
+}
+
+
+
+/* animación aura */
+@keyframes brilloMagico {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+/* Partículas sobre tarjetas */
+div[id^="tarjetaObjeto"]::after {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(252, 252, 252, 0.9) 0%, rgba(255,220,150,0.5) 40%, transparent 75%);
+    opacity: 0;
+    transform: scale(0.4);
+    border-radius: 30px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    filter: blur(5px);
+    z-index: 10;
+}
+
+/* Glow animado */
+div[id^="tarjetaObjeto"].glowAnim {
+    animation: glowPulse 2s infinite ease-in-out;
+}
+
+@keyframes glowPulse {
+    0%   { box-shadow: 0 0 12px rgba(255,220,120,0.5); }
+    50%  { box-shadow: 0 0 26px rgba(255,240,180,1); }
+    100% { box-shadow: 0 0 12px rgba(255,220,120,0.5); }
+}
+
+/* Hover final que levanta y rota ligeramente la tarjeta */
+div[id^="tarjetaObjeto"]:hover {
+    transform: translateY(-12px) scale(1.09) rotateX(6deg);
+}
+
+/* Hover de partículas */
+div[id^="tarjetaObjeto"]:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Tarjetas en modo de día */
+body#cuerpoPagina.temaDia div[id^="tarjetaObjeto"] {
+    background: linear-gradient(145deg, #e3eaeb, #d6eef7);
+}
+
+/* Tarjetas en modo de noche */
+body#cuerpoPagina.temaNocturno div[id^="tarjetaObjeto"] {
+    background: linear-gradient(145deg, #8484b6, #8888c2);
+    color: #1d0685;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+}
+
+/* Imagen dentro */
+div[id^="tarjetaObjeto"] img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+div[id^="tarjetaObjeto"] img:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 12px rgba(255,210,120,0.8));
+}
+
+/* Botones de tarjetas */
+div[id^="tarjetaObjeto"] button {
+    margin-top: .6rem;
+    padding: .5rem .9rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ffcece, #ff9de2);
+    box-shadow: 0 0 10px rgba(255,150,200,0.6);
+    transition: 0.3s;
+}
+
+div[id^="tarjetaObjeto"] button:hover {
+    transform: scale(1.15);
+}
+
+
+/* Texto secreto siempre en negro para que se vea */
+
+p[id^="informacionSecreta"] {
+    display: none;
+    font-style: italic;
+    margin-top: .5rem;
+    color: #000 !important;
+    background: rgba(255,255,255,0.7);
+    padding: .6rem;
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+
+/* Puzzle                     */
+
+#puzzleInteractivo {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Botones del puzzle */
+#puzzleInteractivo button {
+    margin: .5rem;
+    padding: .6rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #a8e6ff, #9dffcc);
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(150,255,220,0.6);
+    transition: 0.3s;
+}
+
+#puzzleInteractivo button:hover {
+    transform: scale(1.12);
+}
+
+/* Texto de pista del puzzle */
+#pistaTexto {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: rgba(255,240,255,0.25);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 15px rgba(255,180,255,0.6);
+    animation: aparecerPista 0.6s ease forwards;
+    color: #000 !important;
+}
+
+@keyframes aparecerPista {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Archivo secreto al final del html */
+#archivoSecreto {
+    display: none;
+    margin-top: 2rem;
+    text-align: center;
+    padding: 2rem;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff4d9, #ffd6f5);
+    box-shadow: 0 10px 30px rgba(255,200,220,0.4);
+    animation: aparecerArchivo 0.7s ease forwards;
+    color: #000 !important;
+}
+
+@keyframes aparecerArchivo {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+}

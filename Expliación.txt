@@ -1,0 +1,10 @@
+Explicación del proyecto
+
+El puzzle interactivo consiste en hacer clic en los objetos del museo en un orden específico.
+Cada conjunto de cuatro clics cuenta como un intento y, si el orden es incorrecto, la secuencia se reinicia.
+Al ingresar la secuencia correcta, el sistema desbloquea automáticamente el “archivo secreto”, revelando una brujita y un mensaje.
+La sección oculta se muestra con JavaScript, acompañado de sonidos y efectos visuales de brillos.
+Como efecto CSS personalizado, se implementaron colores pastel para el modo día y tonos azules para el modo noche, 
+junto con mini estrellas que funcionan como partículas luminosas.
+Además, hay un fondo estrellado en el modo nocturno y partículas adicionales al desbloquear la sección secreta.
+Se visualizan arcoíris al pasar el mouse sobre las tarjetas, y un “rayito” de sol aparece al desplegar la información de cada objeto.
